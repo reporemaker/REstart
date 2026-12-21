@@ -1,5 +1,5 @@
 REstart (formerly Panther Launcher) - an Android home screen launcher
-Copyright (C) 2026  SmartKraft // SEU//EmekUlas, a REMAKER project
+Copyright (C) 2026  SEU//EmekUlas, a REMAKER project
 
 Based on, and containing code from:
     mLauncher / Multi Launcher  Copyright (C) 2022-2026  Wayne Wesley (HeCodes2Much, DroidWorksStudio, CodeWorksCreativeHub)
