@@ -13,6 +13,11 @@ internal const val FIRST_OPEN = "FIRST_OPEN"
 internal const val FIRST_SETTINGS_OPEN = "FIRST_SETTINGS_OPEN"
 internal const val FORCE_COLORED_WALLPAPER = "FORCE_COLORED_WALLPAPER"
 
+// What the colour wallpaper last set on this phone (see ColorWallpaper): the colour and the ids Android gave it
+internal const val FORCED_WALLPAPER_COLOR = "FORCED_WALLPAPER_COLOR"
+internal const val FORCED_WALLPAPER_SYSTEM_ID = "FORCED_WALLPAPER_SYSTEM_ID"
+internal const val FORCED_WALLPAPER_LOCK_ID = "FORCED_WALLPAPER_LOCK_ID"
+
 // Home & Drawer
 internal const val HOME_APPS_NUM = "HOME_APPS_NUM"
 internal const val AUTO_SHOW_KEYBOARD = "AUTO_SHOW_KEYBOARD"

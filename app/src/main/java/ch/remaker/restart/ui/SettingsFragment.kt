@@ -111,6 +111,7 @@ import ch.remaker.restart.data.NotesCategories
 import ch.remaker.restart.data.NotesStore
 import ch.remaker.restart.data.Prefs
 import ch.remaker.restart.databinding.FragmentSettingsBinding
+import ch.remaker.restart.helper.ColorWallpaper
 import ch.remaker.restart.helper.FontManager
 import ch.remaker.restart.helper.IconCacheTarget
 import ch.remaker.restart.helper.emptyString
@@ -1081,6 +1082,9 @@ class SettingsFragment : BaseFragment() {
                         onCheckedChange = {
                             toggledForceWallpaper = !prefs.forceWallpaper
                             prefs.forceWallpaper = toggledForceWallpaper
+                            // Turned on again: set it again, even if the colour is the one set before
+                            ColorWallpaper.forget(prefs)
+                            if (toggledForceWallpaper) ColorWallpaper.ensure(requireContext())
                         }
                     )
 

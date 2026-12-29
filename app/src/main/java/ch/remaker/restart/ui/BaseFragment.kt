@@ -1,12 +1,11 @@
 package ch.remaker.restart.ui
 
-import android.app.WallpaperManager
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.graphics.createBitmap
 import androidx.fragment.app.Fragment
 import ch.remaker.restart.data.Constants
 import ch.remaker.restart.data.Prefs
+import ch.remaker.restart.helper.ColorWallpaper
 import ch.remaker.restart.helper.updateAllWidgets
 import ch.remaker.restart.helper.utils.SystemBarObserver
 
@@ -33,34 +32,8 @@ open class BaseFragment : Fragment() {
 
     override fun onStart() {
         super.onStart()
-
-        if (prefs.forceWallpaper) {
-            val context = requireContext()
-            val wallpaperManager = WallpaperManager.getInstance(context)
-            val backgroundColor = prefs.backgroundColor
-
-            val width = wallpaperManager.desiredMinimumWidth
-            val height = wallpaperManager.desiredMinimumHeight
-
-            val bitmap = createBitmap(width, height)
-            bitmap.eraseColor(backgroundColor)
-
-            // Home screen
-            wallpaperManager.setBitmap(
-                bitmap,
-                null,
-                true,
-                WallpaperManager.FLAG_SYSTEM
-            )
-
-            // Lock screen (API 24+)
-            wallpaperManager.setBitmap(
-                bitmap,
-                null,
-                true,
-                WallpaperManager.FLAG_LOCK
-            )
-        }
+        // The background colour as wallpaper: checked off the main thread, set only when it is not there yet
+        if (prefs.forceWallpaper) ColorWallpaper.ensure(requireContext())
     }
 }
 
