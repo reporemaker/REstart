@@ -4,6 +4,24 @@ REstart is a fork of mLauncher, which descends from Olauncher; the people behind
 the two changes sent back upstream and every difference at the fork point are in
 [FOUNDATION.md](FOUNDATION.md). This file starts where that one ends.
 
+## 1.3.1 - 29 December 2026
+
+A patch release: the home screen that stopped answering.
+
+### Fixes
+- **Home screen freezing, swipe up not opening the drawer.** With "Force Colored Wallpaper"
+  on, the wallpaper was written again at every page start (each return
+  to the home screen, each opening and closing of the drawer), twice, on the main thread, and
+  Android holds the caller until the system has taken a new wallpaper (up to 30 seconds). The
+  home screen stood still meanwhile and swipes were lost. The wallpaper is now set on a thread
+  of its own and only when it is not the background colour yet: once, then again only after a
+  colour change or when something else changed the wallpaper.
+- **Drawer and shapes dead after an unlock, until the screen was locked again.** Android could
+  go on believing the screen was off and stop drawing the launcher: the drawer opened, but unseen
+  behind the last picture of the home screen. The launcher now notices that nothing is drawn
+  after a return or a touch and puts its window up again, within about a second; if that does
+  not help, it restarts itself (at most once in ten minutes).
+
 ## 1.3.0 - 28 October 2026
 
 A minor release: backups are rebuilt from the ground up, with a password, and the fixes
