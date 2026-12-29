@@ -32,6 +32,7 @@ import ch.remaker.restart.databinding.ActivityMainBinding
 import ch.remaker.restart.helper.getHexForOpacity
 import ch.remaker.restart.helper.IconCacheTarget
 import ch.remaker.restart.helper.IconPackHelper
+import ch.remaker.restart.helper.StuckWindowGuard
 import ch.remaker.restart.helper.emptyString
 import ch.remaker.restart.helper.isREstartAppDefault
 import ch.remaker.restart.helper.utils.AppReloader
@@ -50,6 +51,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavController
     private lateinit var viewModel: MainViewModel
     private lateinit var binding: ActivityMainBinding
+    private val stuckWindowGuard = StuckWindowGuard(this)
 
     lateinit var backupFlow: BackupFlow
 
@@ -320,10 +322,19 @@ class MainActivity : AppCompatActivity() {
         recoverLostDestination()
         if (keepScreenWhileAway) keepScreenWhileAway = false else backToHomeScreen()
         super.onResume()
+        stuckWindowGuard.start()
+    }
+
+    override fun onPause() {
+        stuckWindowGuard.stop()
+        super.onPause()
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked == MotionEvent.ACTION_DOWN) recoverLostDestination()
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            recoverLostDestination()
+            stuckWindowGuard.touched()
+        }
         return super.dispatchTouchEvent(event)
     }
 

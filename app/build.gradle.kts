@@ -43,6 +43,7 @@ extensions.configure<ApplicationExtension>("android") {
         targetSdk = 37
         versionCode = baseVersionCode
         versionName = baseVersionName
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     flavorDimensions += "channel"
