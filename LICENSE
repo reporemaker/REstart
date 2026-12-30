@@ -1,26 +1,3 @@
-REstart (formerly Panther Launcher) - an Android home screen launcher
-Copyright (C) 2026  SEU//EmekUlas, a REMAKER project
-
-Based on, and containing code from:
-    mLauncher / Multi Launcher  Copyright (C) 2022-2026  Wayne Wesley (HeCodes2Much, DroidWorksStudio, CodeWorksCreativeHub)
-    OlauncherCF                 Copyright (C) 2021-2022  Joscha Loos
-    Olauncher                   Copyright (C) 2020-2022  Tanuj M.
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License below for more details.
-
-The full history of authorship is in the git log; the people behind it are
-named in FOUNDATION.md.
-
------------------------------------------------------------------------
-
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
@@ -675,7 +652,7 @@ Also add information on how to contact you by electronic and paper mail.
   If the program does terminal interaction, make it output a short
 notice like this when it starts in an interactive mode:
 
-    mLauncher  Copyright (C) 2022  HeCodes2Much wayne6324@gmail.com
+    <program>  Copyright (C) <year>  <name of author>
     This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
     This is free software, and you are welcome to redistribute it
     under certain conditions; type `show c' for details.

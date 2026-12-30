@@ -85,7 +85,7 @@ Default apps → Home app.
 [CONTRIBUTING.md](CONTRIBUTING.md). Bugs and ideas go to issues or pull requests; security
 problems through [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-[GPL-3.0](LICENSE). RE*start descends from [Olauncher](https://github.com/tanujnotes/Olauncher)
+[GPL-3.0](LICENSE), copyright notices in [NOTICE](NOTICE). RE*start descends from [Olauncher](https://github.com/tanujnotes/Olauncher)
 → OlauncherCF → [mLauncher](https://github.com/CodeWorksCreativeHub/mLauncher); the 47 people
 behind that code are named in [FOUNDATION.md](FOUNDATION.md).
 
